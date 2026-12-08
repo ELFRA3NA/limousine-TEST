@@ -1468,5 +1468,29 @@
     <script src="https://cdn-cms-s-8-4.f-static.net/manager/ai_app_builder/v3/assets/js/reviews.js?t=css_y254_67820277&w=12692592"></script>
     <script src="https://cdn-cms-s-8-4.f-static.net/manager/ai_app_builder/v3/assets/js/i18n.js?t=css_y254_67820277&w=12692592"></script>
     <script src="https://cdn-cms-s-8-4.f-static.net/manager/ai_app_builder/v3/assets/js/route-map.js?t=css_y254_67820277&w=12692592"></script>
-<script>var packageNUM=1;</script><script src="https://cdn-cms-s-8-4.f-static.net/manager/translation_JS/website_jsTranslations.js?l=ar&a=1&v=vc1796564707" crossorigin="anonymous"></script><script>var siteRefTxt="t3HoIVjYgktJx1tWQbnuZDdCbHpweTk4aGVBMERLUit2REhZR2c9PQ==";</script><script src="https://cdn-cms-s-8-4.f-static.net/versions/2/system_mini/js/minimize_appBuilder_scripts_v3.js?v=vc1796564707" crossorigin="anonymous"></script><script src="https://cdn-cms-s-8-4.f-static.net/versions/2/system_mini/js/minimize_appBuilderStatistics_scripts_v3.js?v=vc1796564707" crossorigin="anonymous"></script></body>
+<script>var packageNUM=1;</script><script src="https://cdn-cms-s-8-4.f-static.net/manager/translation_JS/website_jsTranslations.js?l=ar&a=1&v=vc1796564707" crossorigin="anonymous"></script><script>var siteRefTxt="t3HoIVjYgktJx1tWQbnuZDdCbHpweTk4aGVBMERLUit2REhZR2c9PQ==";</script><script src="https://cdn-cms-s-8-4.f-static.net/versions/2/system_mini/js/minimize_appBuilder_scripts_v3.js?v=vc1796564707" crossorigin="anonymous"></script><script src="https://cdn-cms-s-8-4.f-static.net/versions/2/system_mini/js/minimize_appBuilderStatistics_scripts_v3.js?v=vc1796564707" crossorigin="anonymous"></script>
+<script>
+(function(){
+var URL="https://jqtpfgwfmjarighsmvvj.supabase.co",KEY="sb_publishable_wGLuGlzZZ1q88HK-C4rlGQ_XPWItP_o",P="201118966616";
+function en(){return document.documentElement.lang==="en";}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function L(a,e){var E=en();return '<span data-lang-block="ar"'+(E?" hidden":"")+">"+esc(a)+'</span><span data-lang-block="en"'+(E?"":" hidden")+">"+esc(e||a)+"</span>";}
+function spec(ic,a,e){return '<span class="car-spec"><i class="fa-solid '+ic+'" aria-hidden="true"></i> '+L(a,e)+"</span>";}
+function card(c){
+  var rent=c.category==="rental",wed=c.category==="wedding";
+  var specs=(c.year?spec("fa-calendar","موديل "+c.year,"Model "+c.year):"")+(c.seats?spec("fa-user-group",c.seats+" مقاعد",c.seats+" seats"):"")+(c.bags?spec("fa-suitcase",c.bags+" حقائب",c.bags+" bags"):"")+(c.automatic?spec("fa-gear","أوتوماتيك","Automatic"):"");
+  var feats=(c.features||[]).map(function(f){return '<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>'+L(f.ar,f.en)+"</span></li>";}).join("");
+  var contact=rent?'<div class="mt-3 flex items-center gap-2"><a href="tel:+'+P+'" class="icon-btn" aria-label="اتصل"><i class="fa-solid fa-phone" aria-hidden="true"></i></a><a href="https://wa.me/'+P+'" target="_blank" rel="noopener" class="icon-btn" aria-label="واتساب"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a><span class="text-sm font-semibold text-[var(--text-muted)]">'+L("اتصل أو راسلنا للسعر","Call or message us for the price")+"</span></div>":"";
+  var tag=(c.tag_ar||wed)?'<span class="tag-pill absolute start-4 top-4">'+(wed?'<i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i> ':"")+L(c.tag_ar||"زفاف",c.tag_en||"Wedding")+"</span>":"";
+  var btn=rent?'<i class="fa-solid fa-key" aria-hidden="true"></i> '+L("استأجر هذه السيارة","Rent This Car"):'<i class="fa-solid fa-calendar-check" aria-hidden="true"></i> '+L("احجز هذه السيارة","Book This Car");
+  return '<article class="car-card group flex h-full flex-col"><div class="relative aspect-[16/9] overflow-hidden sm:aspect-[4/3]">'+(c.image_url?'<img alt="'+esc(c.name_ar)+'" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" decoding="async" loading="lazy" src="'+esc(c.image_url)+'">':"")+tag+'<span class="avail-pill absolute end-4 top-4">'+(c.available?L("متاحة","Available"):L("غير متاحة","Unavailable"))+'</span></div><div class="flex flex-1 flex-col gap-3 p-5"><div><h3 class="text-2xl font-extrabold">'+L(c.name_ar,c.name_en)+"</h3>"+contact+'</div><div class="flex flex-wrap gap-2">'+specs+'</div><ul class="spec-list grid gap-1.5 text-sm">'+feats+'</ul><div class="mt-auto pt-4"><button type="button" class="btn btn-fire w-full cursor-pointer" data-book-car data-dyn data-car-name="'+esc(c.name_ar)+'" data-car-name-en="'+esc(c.name_en||c.name_ar)+'">'+btn+"</button></div></div></article>";
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-dyn]");if(!b)return;var n=en()?b.getAttribute("data-car-name-en"):b.getAttribute("data-car-name");["bookingCar","confirmCar"].forEach(function(i){var x=document.getElementById(i);if(x)x.value=n;});var t=document.getElementById("booking");if(t)t.scrollIntoView({behavior:"smooth"});});
+fetch(URL+"/rest/v1/cars?select=*&order=sort.asc,created_at.asc",{headers:{apikey:KEY}}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(rows){
+  if(!rows.length)return;
+  ["fleet","rental","wedding"].forEach(function(cat){var g=document.querySelector("#"+cat+" div.mt-14.grid");if(g)g.innerHTML=rows.filter(function(c){return c.category===cat;}).map(card).join("");});
+}).catch(function(){});
+})();
+</script>
+</body>
 </html>
